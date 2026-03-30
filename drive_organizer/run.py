@@ -13,9 +13,12 @@ def check_requirements():
         ('google.oauth2', 'google-auth-oauthlib'),
         ('googleapiclient', 'google-api-python-client'),
         ('ollama', 'ollama'),
-        ('customtkinter', 'customtkinter'),
-        ('fitz', 'PyMuPDF'),
         ('docx', 'python-docx'),
+    ]
+
+    optional = [
+        ('customtkinter', 'customtkinter'),
+        ('pypdf', 'pypdf'),
     ]
 
     missing = []
@@ -25,15 +28,26 @@ def check_requirements():
         except ImportError:
             missing.append(package)
 
+    missing_optional = []
+    for module, package in optional:
+        try:
+            __import__(module)
+        except ImportError:
+            missing_optional.append(package)
+
     if missing:
-        print("❌ Dependencias faltantes:")
+        print("❌ Dependencias FALTANTES:")
         for pkg in missing:
             print(f"   pip install {pkg}")
-        print(f"\nO instalar todas:")
-        print("   pip install -r requirements.txt")
         return False
 
-    print("✅ Todas las dependencias están instaladas")
+    if missing_optional:
+        print("⚠️ Dependencias opcionales faltantes:")
+        for pkg in missing_optional:
+            print(f"   pip install {pkg}")
+        print("   (Sistema funcionará sin estas, pero con funcionalidad limitada)")
+
+    print("✅ Dependencias principales instaladas")
     return True
 
 
