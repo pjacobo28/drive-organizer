@@ -1,0 +1,7 @@
+google-auth-oauthlib==1.2.0
+google-auth-httplib2==0.2.0
+google-api-python-client==2.108.0
+ollama==0.6.1
+customtkinter==5.2.1
+python-docx==0.8.11
+pypdf==4.0.1

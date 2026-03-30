@@ -1,0 +1,109 @@
+{
+  "version": "2.0",
+  "drive": {
+    "inbox_folder_id": "root",
+    "cases_folder": "Casos Activos",
+    "root_folders": [
+      "Archivo Muerto",
+      "Casos Activos",
+      "leyes codigos y reglamentos",
+      "Oficina51",
+      "Personales",
+      "pendientes de organiza o eliminar",
+      "Instaladores",
+      "Archivos Zip y Comprimidos",
+      "Multimedia y Audios"
+    ]
+  },
+  "clients": {
+    "auto_detect": true,
+    "refresh_interval_hours": 6,
+    "cached_clients": []
+  },
+  "adversaries": {
+    "auto_detect": true,
+    "database": "adversaries.db",
+    "keywords": [
+      "contra",
+      "demanda",
+      "demandante",
+      "demandado",
+      "acusado",
+      "fiscal",
+      "querellante",
+      "apelante",
+      "codemandado"
+    ]
+  },
+  "ai": {
+    "ollama_model": "llama3.2",
+    "confidence_threshold": 70,
+    "auto_move_threshold": 85,
+    "timeout_seconds": 30,
+    "enable_adversary_detection": true
+  },
+  "extensions": {
+    "installers": [".exe", ".msi", ".apk", ".dmg", ".pkg", ".app"],
+    "archives": [".zip", ".rar", ".7z", ".tar", ".gz", ".bz2"],
+    "multimedia": [".mp4", ".mkv", ".avi", ".mov", ".wmv", ".mp3", ".wav", ".aac", ".flac", ".m4a"],
+    "documents": [".pdf", ".docx", ".doc", ".xlsx", ".xls", ".csv", ".txt", ".pptx"]
+  },
+  "rules": [
+    {
+      "pattern": "*.exe|*.msi|*.apk",
+      "folder": "Instaladores",
+      "confidence": 100
+    },
+    {
+      "pattern": "*.zip|*.rar|*.7z|*.tar|*.gz",
+      "folder": "Archivos Zip y Comprimidos",
+      "confidence": 100
+    },
+    {
+      "pattern": "*.mp4|*.mkv|*.mp3|*.wav",
+      "folder": "Multimedia y Audios",
+      "confidence": 100
+    }
+  ],
+  "limits": {
+    "max_file_size_bytes": 33554432,
+    "max_retries": 3,
+    "base_delay_seconds": 2,
+    "processing_interval_seconds": 30,
+    "max_ignored_files": 1000,
+    "max_history_entries": 100
+  },
+  "ui": {
+    "theme": "system",
+    "color_theme": "blue",
+    "notifications_enabled": true,
+    "system_tray_enabled": true,
+    "show_confidence_bar": true,
+    "window_geometry": {
+      "width": 720,
+      "height": 570
+    }
+  },
+  "logging": {
+    "log_file": "drive_organizer.log",
+    "max_bytes": 5242880,
+    "backup_count": 3,
+    "level": "INFO"
+  },
+  "features": {
+    "dry_run_mode": false,
+    "undo_enabled": true,
+    "batch_operations": true,
+    "duplicate_detection": true,
+    "custom_paths": true,
+    "fuzzy_matching": true
+  },
+  "reporting": {
+    "enabled": true,
+    "format": "pdf",
+    "frequency": "weekly",
+    "include_statistics": true,
+    "include_errors": true,
+    "export_directory": "./reports"
+  }
+}

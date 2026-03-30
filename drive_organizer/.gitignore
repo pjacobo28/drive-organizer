@@ -1,0 +1,62 @@
+# Credenciales y tokens
+credentials.json
+token.json
+*.pickle
+*.json.secure
+
+# Base de datos
+*.db
+*.sqlite
+*.sqlite3
+history.db
+adversaries.db
+
+# Caché y temporal
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+
+# Logs
+*.log
+drive_organizer.log
+drive_organizer.log.*
+
+# Reportes
+reports/
+*.pdf
+*.csv
+
+# Directorios de desarrollo
+venv/
+env/
+ENV/
+.venv
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Archivos temporales
+temp_*
+*.tmp
+downloads/
+
+# Sistema operativo
+.DS_Store
+Thumbs.db
+.DS_Store?
+._*
+
+# Configuración local (no subir)
+config.local.json
+.env.local
+
+# Build
+dist/
+build/
+*.egg-info/
